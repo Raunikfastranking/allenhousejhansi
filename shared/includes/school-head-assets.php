@@ -77,6 +77,128 @@ $GLOBALS['apsAssetBase'] = $assetBase;
         inset: 0;
         z-index: 100002;
     }
+    /* Enquiry popup (ee-form widget): single-column layout, narrower dialog */
+    #popupForm > [role="dialog"] {
+        max-width: 480px !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    #popupForm #enquiryFormTitle {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+    /* Widget renders its own centered blue heading - hide it, keep ours */
+    #popupForm .ee-form-header {
+        display: none !important;
+    }
+    #popupForm .ee-form-widget,
+    #popupForm .ee-form-widget#ee-form-7 {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        /* more vertical space between rows (theme var) */
+        --ee-col-75-padding: 7px 0px 5px 0;
+    }
+    /* Stack half-width rows (State / City / Pincode) full width */
+    #popupForm .ee-form-widget .ee-form-body .ee-row.half-width {
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+    /* Taller fields to match reference design */
+    #popupForm .ee-form-widget .ee-form-body input[type="text"],
+    #popupForm .ee-form-widget .ee-form-body input[type="email"],
+    #popupForm .ee-form-widget .ee-form-body input[type="tel"],
+    #popupForm .ee-form-widget .ee-form-body input:not([type]),
+    #popupForm .ee-form-widget .ee-form-body select,
+    #popupForm .ee-form-widget .ee-form-body .select2-container--default .select2-selection--single {
+        height: 40px !important;
+        min-height: 40px !important;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    #popupForm .ee-form-widget .ee-form-body .select2-selection--single .select2-selection__rendered {
+        line-height: 38px !important;
+    }
+    #popupForm .ee-form-widget .ee-form-body .select2-selection--single .select2-selection__arrow {
+        height: 38px !important;
+    }
+    #popupForm .ee-form-widget .captchaContainer .cpatcha {
+        height: 40px !important;
+    }
+    #popupForm .ee-form-widget .ee-form-footer.controls {
+        display: block !important;
+    }
+    #popupForm .ee-form-widget .ee-form-footer .btn-submit {
+        display: block !important;
+        width: 100% !important;
+        padding: 11px 20px !important;
+        border-radius: 8px !important;
+        font-weight: 600;
+    }
+    /* Inline enquiry form on /admission-procedure (ee-form-7-inline):
+       full-width single column, tall fields, navy submit */
+    #ee-form-7-inline .ee-form-header {
+        display: none !important;
+    }
+    #ee-form-7-inline .ee-form-widget {
+        margin: 0 auto !important;
+        padding: 0 !important;
+        width: 100% !important;
+        --ee-col-75-padding: 9px 0px 7px 0;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-body .ee-row.half-width {
+        width: 100% !important;
+        margin-right: 0 !important;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-body input[type="text"],
+    #ee-form-7-inline .ee-form-widget .ee-form-body input[type="email"],
+    #ee-form-7-inline .ee-form-widget .ee-form-body input[type="tel"],
+    #ee-form-7-inline .ee-form-widget .ee-form-body input:not([type]),
+    #ee-form-7-inline .ee-form-widget .ee-form-body select,
+    #ee-form-7-inline .ee-form-widget .ee-form-body .select2-container--default .select2-selection--single {
+        height: 44px !important;
+        min-height: 44px !important;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-body .select2-selection--single .select2-selection__rendered {
+        line-height: 42px !important;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-body .select2-selection--single .select2-selection__arrow {
+        height: 42px !important;
+    }
+    #ee-form-7-inline .ee-form-widget .captchaContainer .cpatcha {
+        height: 44px !important;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-footer.controls {
+        display: block !important;
+    }
+    #ee-form-7-inline .ee-form-widget .ee-form-footer .btn-submit {
+        display: block !important;
+        width: 100% !important;
+        padding: 13px 20px !important;
+        border-radius: 8px !important;
+        font-weight: 600;
+    }
+    /* Select fields + country code show dark text (reference design);
+       input placeholders stay light gray */
+    #popupForm .ee-form-widget .ee-form-body select,
+    #ee-form-7-inline .ee-form-widget .ee-form-body select,
+    #popupForm .ee-form-widget .ee-form-body .select2-selection__rendered,
+    #ee-form-7-inline .ee-form-widget .ee-form-body .select2-selection__rendered,
+    #popupForm .ee-form-widget .ee-form-body .select2-selection__placeholder,
+    #ee-form-7-inline .ee-form-widget .ee-form-body .select2-selection__placeholder,
+    #popupForm .ee-form-widget .countryCode-input,
+    #ee-form-7-inline .ee-form-widget .countryCode-input {
+        color: #000 !important;
+    }
+    /* Widget thank-you/feedback modal must sit above the enquiry overlay (100002).
+       Element+class selector outranks widget CSS (.jquery-modal = 1050) loaded later. */
+    div.jquery-modal {
+        z-index: 100010 !important;
+    }
     .desktopEnquiry { display: none !important; }
     @media (min-width: 1300px) {
         .desktopEnquiry { display: block !important; }
