@@ -85,7 +85,7 @@ $allenNavItems = cmsNavItems();
 </div>
 
 <div id="popupForm" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-[10050]" aria-hidden="true">
-    <div class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-md relative mx-1" role="dialog" aria-modal="true" aria-labelledby="enquiryFormTitle">
+    <div class="bg-white p-6 rounded-2xl shadow-2xl w-full max-w-md relative mx-1 max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="enquiryFormTitle">
         <!-- Close Button -->
         <button type="button" id="closePopup" aria-label="Close enquiry form" class="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold z-30 cursor-pointer">
             &times;
@@ -109,96 +109,77 @@ $allenNavItems = cmsNavItems();
             el.setAttribute('aria-hidden', 'false');
         };
         </script>
-         <form class="space-y-4" id="enquiryForm" method="POST">
-            <div>
-                <select name="class-selection" required="" id="esession" class="w-full border border-gray-300 p-2 rounded-md text-gray-500">
-                    <!-- <option value="" selected>Enquiry For Session</option> -->
-                    <?php
-                    $sessions = include __DIR__ . "/session-api.php";
-                    if (is_array($sessions)) {
-                         echo "<option value='' disabled selected>Select Session</option>";
-                        foreach ($sessions as $item):
-                            $sess = htmlspecialchars($item['session'] ?? '');
-                            echo "<option value='$sess'>$sess</option>";
-                        endforeach;
+        <div id="ee-form-7"></div>
+        <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            var eeFeedbackObserver = new MutationObserver(function(mutations) {
+                for (var i = 0; i < mutations.length; i++) {
+                    var added = mutations[i].addedNodes;
+                    for (var j = 0; j < added.length; j++) {
+                        var node = added[j];
+                        if (node.nodeType === 1 && node.matches && node.matches(".ee-form-widget-feedback.success")) {
+                            if (window.closePopup) window.closePopup();
+                            return;
+                        }
                     }
-                    ?>
-                </select>
-            </div>
-            <div>
-                <select name="class-selection" id="egrade" required
-                    class="w-full border border-gray-300 p-[11px] rounded-md text-[#808080cc]">
-                    <!-- <option value="" selected>Select Grade</option> -->
-                    <?php include __DIR__ . "/grade-api.php"; ?>
-                </select>
-                <span id="classError" class="text-red-500 text-sm hidden">Please select a class.</span>
-            </div>
+                }
+            });
+            eeFeedbackObserver.observe(document.body, { childList: true, subtree: true });
 
-            <div>
-                <input type="text" name="student-name" id="estudent_name" placeholder="Student Name"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="student-error" class="text-red-500 text-sm mt-1 hidden">Only letters and spaces
-                    allowed.</span>
-            </div>
-
-            <div>
-                <input type="text" name="parent-name" id="eparent_name" placeholder="Parents Name"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="parent-error" class="text-red-500 text-sm mt-1 hidden">Only letters and spaces allowed.</span>
-            </div>
-
-            <div>
-                <input type="text" name="mobile" id="emobile" placeholder="Mobile No."
-                    class="w-full border border-gray-300 p-2 rounded-md" required maxlenth="10">
-                <span id="mobile-error" class="text-red-500 text-sm mt-1 hidden">Please enter valid phone number</span>
-            </div>
-
-            <div>
-                <input type="text" name="email" id="eemail" placeholder="E-mail"
-                    class="w-full border border-gray-300 p-2 rounded-md" required>
-                <span id="email-error" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email
-                    address.</span>
-            </div>
-
-            <div class="mt-4 relative customSelect">
-                <select id="ecity" name="city" class="hidden">
-                    <option value="">Select City</option>
-                    <?php include __DIR__ . "/get-city.php"; ?>
-                </select>
-
-                <!-- Fake dropdown display -->
-                <div class="border border-gray-300 p-[11px] rounded-md bg-white cursor-pointer flex justify-between items-center">
-                    <span class="selected-text text-[#808080cc]">Select City</span>
-                    <span>▼</span>
-                </div>
-
-                <!-- Dropdown options -->
-                <div class="absolute mt-1 border border-gray-300 rounded-md bg-white shadow-md hidden z-50 w-full">
-                    <input type="text" placeholder="Search..."
-                        class="w-full p-2 border-b border-gray-300 outline-none">
-                    <ul class="max-h-48 overflow-y-auto"></ul>
-                </div>
-            </div>
-
-            <!-- Pincode -->
-            <div>
-                <input type="text" name="pincode" id="epincode" placeholder="Enter your Pincode"
-                    class="w-full border border-gray-300 p-2 rounded-md" maxlength="6"
-                    oninput="this.value=this.value.replace(/\D/g,'')" required>
-                <span id="pincode-error" class="text-red-500 text-sm hidden">Please enter a valid Pincode.</span>
-            </div>
-
-            <div class="flex items-start gap-2">
-                <input type="checkbox" id="popupCheckbox" required />
-                <label for="popupCheckbox" class="text-sm">I agree to <a href="termsandconditions"
-                        class="text-blue-600 underline">Terms
-                        and Conditions</a>.</label>
-                <span id="checkboxError" class="text-red-500 text-sm hidden">You must agree to the terms and
-                    conditions.</span>
-            </div>
-            <input type="hidden" name="source" id="source">
-            <button type="submit" id="submitBtn" class="w-full py-2 bg-blue-main text-white rounded-md hover:bg-red-500 transition">Submit</button>
-        </form>
+            window.ee_form_widget_baseurl = "https://eeconfigstaticfiles.blob.core.windows.net/staticfiles/ee-form-widget/";
+            if (!document.getElementById("__formWidgetCss")) {
+                var e = document.createElement("link");
+                e.id = "__formWidgetCss",
+                e.rel = "stylesheet",
+                e.href = window.ee_form_widget_baseurl + "css/stylesheet.min.css",
+                e.type = "text/css";
+                document.getElementsByTagName("head")[0].appendChild(e);
+            }
+            var t = document.createElement("script");
+            t.type = "text/javascript";
+            t.onload = async function() {
+                /* Fix: two widget instances share the same captcha canvas id
+                   ("form-7-captchaCanvas"), so the widget's internal refreshCaptcha()
+                   always updates the first canvas in the DOM. Route that lookup to
+                   the canvas inside the currently-open context: the popup when it
+                   is open, otherwise the inline form. */
+                if (!window.__eeCaptchaIdFix) {
+                    window.__eeCaptchaIdFix = true;
+                    var __origGEI = document.getElementById.bind(document);
+                    document.getElementById = function(id) {
+                        var el = __origGEI(id);
+                        if (!el || el.tagName !== 'CANVAS') {
+                            return el;
+                        }
+                        var canvases = document.querySelectorAll('.cpatcha canvas');
+                        if (canvases.length < 2) {
+                            return el;
+                        }
+                        var popup = __origGEI('popupForm');
+                        var popupOpen = popup && !popup.classList.contains('hidden');
+                        for (var i = 0; i < canvases.length; i++) {
+                            var inPopup = !!canvases[i].closest('#popupForm');
+                            if (inPopup === popupOpen) {
+                                return canvases[i];
+                            }
+                        }
+                        return el;
+                    };
+                }
+                var eeContainers = ["ee-form-7", "ee-form-7-inline"];
+                for (var i = 0; i < eeContainers.length; i++) {
+                    var el = document.getElementById(eeContainers[i]);
+                    if (el && !el.dataset.eeWidgetInit) {
+                        el.dataset.eeWidgetInit = "1";
+                        var w = new eeFormWidget();
+                        await w.init("superhouseeducation", "form-7", eeContainers[i]);
+                    }
+                }
+            };
+            t.src = window.ee_form_widget_baseurl + "js/eeFormWidget.min.js";
+            document.getElementsByTagName("head")[0].appendChild(t);
+        });
+        </script>
     </div>
 </div>
 
