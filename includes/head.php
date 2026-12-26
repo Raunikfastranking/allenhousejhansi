@@ -10,7 +10,7 @@ $apsCssBase = $GLOBALS['apsCssBase'] ?? site_asset_url('');
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
 <meta name="robots" content="index, follow" />
-<meta name="google-site-verification" content="oIIIUFiH5gbvP39y8v9xxJ_7bR0oRxhacQnLj5GDwBU" />
+<meta name="google-site-verification" content="oIIIUFiH5gbvP39y8v9xxJ_7bR0oRxhacQnLj5GDwBU" /><meta name="msvalidate.01" content="3A3F0AEE172EEBAA873A47872B4B02D9" />
 <?php require dirname(__DIR__) . '/shared/includes/school-google-fonts.php'; ?>
 
 <?php require dirname(__DIR__) . '/shared/includes/cms-editor-styles.php'; ?>
